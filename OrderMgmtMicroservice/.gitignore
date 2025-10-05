@@ -1,0 +1,45 @@
+# === Node.js ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# === Build / Output ===
+dist/
+build/
+out/
+coverage/
+.tmp/
+temp/
+
+# === TypeScript ===
+*.tsbuildinfo
+
+# === Logs ===
+logs/
+*.log
+*.log.*
+
+# === Environment files ===
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# === OS / Editor files ===
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# === Testing ===
+coverage/
+.jest/
+
+# === Others ===
+# Ignore compiled JS if you're not committing build output
+src/**/*.js
+src/**/*.js.map

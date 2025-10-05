@@ -1,0 +1,292 @@
+<div class="dashboard-layout">
+  
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-icon-svg">
+        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#FFFFFF"/>
+        <path d="M2 17L12 22L22 17" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 12L12 17L22 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>OrderManager</h1>
+    </div>
+    
+    <nav class="main-nav">
+      <button 
+        class="nav-item" 
+        [class.active]="activeSidebarSection === 'customers'"
+        (click)="goToSection('customers')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20h-5v-2a3 3 0 00-5.356-1.857m0 2a3 3 0 100-6 3 3 0 000 6zM4 12a3 3 0 100-6 3 3 0 000 6zm7-3a3 3 0 100-6 3 3 0 000 6z"/>
+        </svg>
+        <span>Clientes</span>
+      </button>
+
+      <button 
+        class="nav-item active" 
+        [class.active]="activeSidebarSection === 'orders'"
+        (click)="goToSection('orders')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14v12H5V9z"/>
+        </svg>
+        <span>Órdenes</span>
+      </button>
+
+      <button 
+        class="nav-item" 
+        [class.active]="activeSidebarSection === 'logout'" (click)="goToSection('logout')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/>
+        </svg>
+        <span>Cerrar sesión</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+    </div>
+  </div>
+  
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="content-area">
+    
+    <!-- ENCABEZADO -->
+    <header class="header">
+      <h1 class="page-title">Gestión de Órdenes</h1>
+      <p class="subtitle">Crea, busca y actualiza el estado de las órdenes.</p>
+    </header>
+
+    <!-- PANEL BLANCO PRINCIPAL -->
+    <div class="main-content-panel">
+
+      <!-- SUB-NAVEGACIÓN -->
+      <nav class="sub-nav">
+        <button 
+          [class.active]="activeSection === 'create'" 
+          (click)="setActiveSection('create')"
+          class="sub-nav-item">
+          Crear Orden
+        </button>
+        <button 
+          [class.active]="activeSection === 'find'" 
+          (click)="setActiveSection('find')"
+          class="sub-nav-item">
+          Buscar Órdenes
+        </button>
+        <button 
+          [class.active]="activeSection === 'update'" 
+          (click)="setActiveSection('update')"
+          class="sub-nav-item">
+          Actualizar Estado
+        </button>
+      </nav>
+
+      <div class="section-separator"></div>
+      
+      <!-- SECCIÓN: CREAR ORDEN -->
+      <div class="content-section" *ngIf="activeSection === 'create'">
+        <h2 class="section-title">Crear Nueva Orden</h2>
+        
+        <form (ngSubmit)="createOrder()" #createForm="ngForm" class="customer-form">
+          <p class="form-description">Ingresa el ID del cliente, un ID de Orden único y selecciona un estado inicial para registrar una nueva orden.</p>
+          
+          <div class="form-grid">
+            
+            <div class="form-group">
+              <label for="customerId">ID Cliente</label>
+              <div class="input-with-icon">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20h-5v-2a3 3 0 00-5.356-1.857m0 2a3 3 0 100-6 3 3 0 000 6zM4 12a3 3 0 100-6 3 3 0 000 6zm7-3a3 3 0 100-6 3 3 0 000 6z"/>
+                </svg>
+                <input 
+                  [(ngModel)]="newOrder.customerID" 
+                  name="customerID"
+                  type="text" 
+                  id="customerId" 
+                  placeholder="Número de documento del cliente" 
+                  required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="orderId">ID Orden</label>
+              <div class="input-with-icon">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14v12H5V9z"/>
+                </svg>
+                <input 
+                  [(ngModel)]="newOrder.orderID" 
+                  name="orderID"
+                  type="text" 
+                  id="orderId" 
+                  placeholder="ID único de la orden" 
+                  required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="status">Estado</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" 
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                        d="M9 11l3 3L22 4M2 12h6M2 6h6M2 18h6"/>
+                </svg>
+
+                <select 
+                  [(ngModel)]="newOrder.status" 
+                  name="status"
+                  id="status" 
+                  required>
+                  <option value="" disabled selected>Selecciona un estado inicial</option>
+                  <option value="Received">Received</option>
+                  <option value="In progress">In progress</option>
+                  <option value="Sended">Sended</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+          
+          <div class="button-group full-width">
+            <button type="submit" class="btn-primary">
+              <span>Crear Orden</span>
+            </button>
+            <button type="button" class="btn-secondary" (click)="resetForms()">
+              <span>Limpiar Formulario</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- SECCIÓN: BUSCAR ÓRDENES -->
+      <div class="content-section" *ngIf="activeSection === 'find'">
+        <h2 class="section-title">Buscar Órdenes por Cliente</h2>
+
+        <form (ngSubmit)="findOrdersByCustomerId()" #searchForm="ngForm" class="customer-form">
+          <p class="form-description">Ingresa el ID del cliente para ver todas sus órdenes.</p>
+          
+          <div class="form-grid">
+            <div class="form-group full-row">
+              <label for="searchCustomerId">ID Cliente (Documento)</label>
+              <div class="input-with-icon">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input 
+                  [(ngModel)]="searchCustomerID" 
+                  name="searchCustomerID"
+                  type="text" 
+                  id="searchCustomerId" 
+                  placeholder="ID de cliente o documento" 
+                  required>
+              </div>
+            </div>
+          </div>
+          
+          <div class="button-group full-width">
+            <button type="submit" class="btn-primary">
+              <span>Buscar Órdenes</span>
+            </button>
+            <button type="button" class="btn-secondary" (click)="resetForms()">
+              <span>Limpiar Búsqueda</span>
+            </button>
+          </div>
+          
+          <!-- RESULTADOS DE BÚSQUEDA -->
+          <div class="customer-card" *ngIf="foundOrders && foundOrders.length > 0">
+            <h3 class="card-title">Ordenes registradas</h3>
+            <div class="order-list">
+              <div *ngFor="let order of foundOrders" class="customer-info" style="margin-bottom: 10px; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px;">
+                <div class="info-row">
+                    <span class="info-label">ID Orden:</span>
+                    <span class="info-value" style="font-weight: 700;">{{ order.orderID }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Estado:</span>
+                    <span class="info-value" [ngStyle]="{'color': order.status === 'Delivered' ? '#155724' : order.status === 'Cancelled' ? '#721c24' : '#0c5460'}">
+                      {{ order.status }}
+                    </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </form>
+      </div>
+
+      <!-- SECCIÓN: ACTUALIZAR ESTADO -->
+      <div class="content-section" *ngIf="activeSection === 'update'">
+        <h2 class="section-title">Actualizar Estado de Orden</h2>
+
+        <form (ngSubmit)="updateOrderStatus()" #updateForm="ngForm" class="customer-form">
+          <p class="form-description">Ingresa el ID de la orden y el nuevo estado.</p>
+          
+          <div class="form-grid">
+            
+            <div class="form-group">
+              <label for="updateOrderId">ID Orden a Actualizar</label>
+              <div class="input-with-icon">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14v12H5V9z"/>
+                </svg>
+                <input 
+                  [(ngModel)]="updateStatus.orderID" 
+                  name="orderID"
+                  type="text" 
+                  id="updateOrderId" 
+                  placeholder="ID de la orden (e.g. ORD-123)" 
+                  required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="status">Nuevo estado</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" 
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                        d="M9 11l3 3L22 4M2 12h6M2 6h6M2 18h6"/>
+                </svg>
+
+                <select 
+                  [(ngModel)]="updateStatus.status" 
+                  name="status"
+                  id="status" 
+                  required>
+                  <option value="" disabled selected>Selecciona un estado</option>
+                  <option value="Received">Received</option>
+                  <option value="In progress">In progress</option>
+                  <option value="Sended">Sended</option>
+                </select>
+              </div>
+            </div>
+
+            
+          </div>
+          
+          <div class="button-group full-width">
+            <button type="submit" class="btn-primary">
+              <span>Actualizar Estado</span>
+            </button>
+            <button type="button" class="btn-secondary" (click)="resetForms()">
+              <span>Limpiar Formulario</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- MENSAJES DE FEEDBACK -->
+      <div 
+        class="message" 
+        *ngIf="message"
+        [ngClass]="{
+          'success': message.includes('✅') || message.includes('exitosamente'),
+          'error': message.includes('❌') || message.includes('Error') || message.includes('fallida'),
+          'info': !message.includes('✅') && !message.includes('❌') && !message.includes('Error') && !message.includes('fallida')
+        }">
+        {{ message }}
+      </div>
+
+    </div>
+  </div>
+</div>

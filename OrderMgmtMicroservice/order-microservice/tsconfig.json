@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    /* Estructura de carpetas */
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    /* Configuración entorno Node.js */
+    "module": "commonjs",
+    "target": "es2019",
+    "lib": ["es2020"],
+    "types": ["node"],
+
+    /* Import/Export */
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+
+    /* Debug & generación de tipos */
+    "sourceMap": true,
+    "declaration": true,
+
+    /* Reglas estrictas */
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    /* Opciones recomendadas */
+    "skipLibCheck": true,
+    "typeRoots": [
+      "./node_modules/@types",
+      "./types"
+    ]
+  },
+  "include": ["src", "types"],
+  "exclude": ["node_modules", "dist"]
+}
